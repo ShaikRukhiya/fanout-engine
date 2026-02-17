@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package com.rukhiya.proto;
+
+option java_package = "com.rukhiya.proto";
+option java_outer_classname = "RecordProto";
+
+message RecordData {
+  map<string, string> data = 1;
+}

@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package com.rukhiya.grpc;
+
+option java_package = "com.rukhiya.grpc";
+option java_outer_classname = "RecordServiceProto";
+
+service RecordService {
+  rpc SendRecord (RecordRequest) returns (RecordResponse);
+}
+
+message RecordRequest {
+  bytes data = 1;
+}
+
+message RecordResponse {
+  string status = 1;
+  string message = 2;
+}

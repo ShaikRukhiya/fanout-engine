@@ -1,0 +1,27 @@
+inputFile: "sample.jsonl"
+sinks:
+  - name: "rest-api"
+    type: "REST"
+    endpoint: "http://localhost:8080/api/records"
+    rateLimit: 50
+    properties:
+      timeout: 5000
+  - name: "grpc-service"
+    type: "GRPC"
+    endpoint: "localhost:9090"
+    rateLimit: 100
+    properties:
+      timeout: 3000
+  - name: "message-queue"
+    type: "MQ"
+    endpoint: "kafka:9092"
+    rateLimit: 200
+    properties:
+      topic: "records"
+  - name: "wide-column-db"
+    type: "CASSANDRA"
+    endpoint: "localhost:9042"
+    rateLimit: 1000
+    properties:
+      keyspace: "fanout"
+      table: "records"
